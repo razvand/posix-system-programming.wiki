@@ -32,9 +32,9 @@ Terminal multiplexers are used to easily create multiple shell sessions, sharing
 
 ANSI C is standard portable API. It has the advantage of portability but doesn't provide all features (i.e. threads, IPC, asynchronous I/O). POSIX API is an API for POSIX-compliant (actually close to POSIX-compliant) systems. The OS provides a system API (system call interface). In Linux, the system API is closely connected to the POSIX API. POSIX and ANSI C are implemented in the standard C library.
 
-We show multiple `fopen()` calls and what system calls they make by tracing them using `strace` and `ltrace`.
+We show multiple `fopen()` calls and what system calls they make by tracing them using `strace` and `ltrace`: `01-linux-architecture/fopen-perm/`.
 
-We show the correspondence between POSIX API and system API and cases where they don't match: creating a process and a thread.
+We show the correspondence between POSIX API and system API and cases where they don't match: creating a process and a thread: `01-linux-architecture/posix-vs-syscall`.
 
 We trace a running shell and see what happens when it runs a command.
 
@@ -48,9 +48,10 @@ Commands for inspecting hardware and hardware use: `lshw`, `lscpu`, `lspci`, `ls
 
 ## Tasks
 
-* connect to remote Docker instance and use tmux, name session, share session, use read-only
-* convert a program from using ANSI calls to using POSIX API
-* convert a program from using POSIX API to directly use system calls (`syscall()`)
-* what does the `system()` invoke? what does the `sleep()` call invoke?
-* what library call does `printf()` make? (`puts()`)
-* tracing a dynamic and static executable with `strace` and `ltrace`
+* connect to remote Docker instance and use tmux, name session, share session, use read-only: `ssh -l training 141.85.224.70 -p 2222`
+* convert a program from using ANSI calls to using POSIX API: `01-linux-architecture/ansi-to-posix`.
+* convert a program from using POSIX API to directly use system calls (`syscall()`): `01-linux-architecture/posix-to-syscall`
+* what does the `system()` invoke? what does the `sleep()` call invoke?: `01-linux-architecture/syscall-trace`
+* what library call does `printf()` make? (`puts()`): `01-linux-architecture/printf-puts`
+* tracing a dynamic and static executable with `strace` and `ltrace`: use `01-linux-architecture/ansi-to-posix`: `gcc -static -o ansi-to-posix-static ansi-to-posix.c -I../../util`
+* find out page size by using the `getconf` command, the `getconf()` call and the `getpagesize()` calls. What library/system calls are they making? `01-linux-architecture/page-size`
