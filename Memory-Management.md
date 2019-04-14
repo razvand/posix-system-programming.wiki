@@ -4,10 +4,7 @@ Code and instructions are stored in the main memory where they are read from, wr
 
 In this chapter we show the high-level and low-level interface for allocating and deallocating memory. We talk about memory areas in the virtual process address space and how allocation occurs in each of them. We discuss valid and invalid memory accesses and best practices in developing memory safe programs.
 
-goals:
-* working with memory: allocate, deallocate, access
-* knowing role and specifics of memory areas in virtual process address space
-* memory access issues, memory corruption
+You will get improved understanding of the common memory operations in a program: allocating, deallocating and accessing. As memory is commonly used as the process virtual address space, you will know the role and specifics of each memory area in the process virtual address space: text, data, bss, stack, heap, libraries. You will get a better graps of memory access issues and methods of mitigating them.
 
 ## Contents
 

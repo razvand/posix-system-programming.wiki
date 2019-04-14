@@ -4,9 +4,7 @@ Processes interact with the user and with processes on the same system or on dif
 
 In this chapter we present the main IPC mechanism in operating systems. We discuss the POSIX shared memory API, UNIX and network sockets, pipes.
 
-goals:
-* use case of IPCs, IPC types
-* IPC APIs
+The main goal is for you to know the common IPC types and their use cases. You will be able to use the POSIX IPC APIs in your programs according their needs.
 
 ## Contents
 

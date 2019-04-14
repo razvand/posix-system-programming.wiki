@@ -4,9 +4,7 @@ Creating new software requires development tools such as editors, compilers and 
 
 In this chapter we present the essential toolchain provided by Linux to developers. We focus on the C development environment: GCC, GDB, editors, profilers, libraries, static checkers. We introduce the POSIX API, the common interface offered by most flavours of UNIX.
 
-goals:
-* proficient use of development tools
-* knowledge on fixing common build/development issues
+The aim of this chapter is to improve the skills in using Linux/UNIX development tools. You will have a better knowledge of fixin common configuration and development issues.
 
 ## Contents
 

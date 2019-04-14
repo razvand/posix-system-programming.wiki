@@ -4,10 +4,7 @@ The goal of the computing system is to run actions as instructed by the user. In
 
 In this chapter we delve into key concepts related to processes and process scheduling. We present the POSIX API for working with processes. We look into shell internals: running commands, redirections, pipes, subshells.
 
-goals:
-* process API
-* monitoring and fine-tuning process resource use: CPU, memory, I/O
-* shell internals: starting a process, loading, external/internal commands, redirection
+You will get accustomed to the POSIX process API: creating, waiting and terminating processes. As a critical component of the operating system, you will be understand the importance of monitoring and fine-tuning process resource use (CPU, memory, I/O). The shell is arguably the most used process in the operating system; you will get a better graps of the shell inner workings.
 
 ## Contents
 

@@ -4,10 +4,7 @@ Files are the part of the operating system most visible to user. Files are used 
 
 In this chapter we present the common operations part of the file API focusing on POSIX. We show the internals of files, key to understanding I/O redirection, file pointers, sparse files and UNIX universal I/O.
 
-goals:
-* working with file APIs for I/O (files, sockets)
-* common I/O issues: blocking, partial data, buffering
-* file internals: file descriptor table, inodes, file pointer
+The main goal is to get you accustomed to the file I/O APIs: ANSI and POSIX and their similiarities and differences. You will see I/O specifics such as blocking I/O, buffering, partial data. To get a better graps on files and their interface you will take a look into file implementation internals.
 
 ## Contents
 

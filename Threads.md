@@ -4,10 +4,7 @@ Modern computing systems have multiple CPUs/cores. This allows multiple processe
 
 In this chapter we show use cases of threads and the advantages and disadvantages of using threads and processes. We use the POSIX thread API (pthreads) to demo working with threads. We dicuss caveats of using threads and the requirements (and issues) for using synchronization primitives.
 
-goals:
-* use cases of threads, caveats of using threads
-* using POSIX thread API
-* understanding synchronization concepts and synchronization API
+You will know what are uses cases of using threads, when does it make sense and when it doesn' make sense to use threads; you will know caveats and common issues in using threads. You will become accustomed to the POSIX thread API (pthreads), commonly used on flavours of UNIX. You will get a better understanding of synchronization concepts and you will improve your skills in using synchronization mechanisms.
 
 ## Contents
 
