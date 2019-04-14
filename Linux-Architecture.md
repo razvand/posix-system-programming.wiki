@@ -1,4 +1,4 @@
-# Linux Architecture
+# The Linux Architecture
 
 Operating systems are a core part of software. They act as an intermediary layer between hardware and applications ensuring portability across different hardware components and system integrity.
 
