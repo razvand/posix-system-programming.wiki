@@ -1,4 +1,4 @@
-# Linux Development Environment
+# The Linux Development Environment
 
 Creating new software requires development tools such as editors, compilers and debuggers. Operating systems provide such tools, often in the form of SDKs (software development kits). An SDK provides libraries and frameworks, compilers, build automation tools to the developer. In Linux it's common for these tools to come in separate packages; however there are meta-packages (such as `build-essential` on Debian) that combine common development tools and allow an *install all at once* functionality.
 
