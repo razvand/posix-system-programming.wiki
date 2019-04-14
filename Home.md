@@ -14,16 +14,16 @@ We strongly recommend [The Linux Programming Interface](http://man7.org/tlpi/) a
 
 ## Chapters
 
-Chapter 1: The Linux Architecture
+[Chapter 1: The Linux Architecture](https://github.com/razvand/posix-system-programming/wiki/Linux-Architecture)
 
-Chapter 2: Linux Development Environment
+[Chapter 2: The Linux Development Environment](https://github.com/razvand/posix-system-programming/wiki/Linux-Development-Environment)
 
-Chapter 3: Files and the Filesystem
+[Chapter 3: Files and the Filesystem](https://github.com/razvand/posix-system-programming/wiki/Files-and-the-Filesystem)
 
-Chapter 4: Processes and Users
+[Chapter 4: Processes and Users](https://github.com/razvand/posix-system-programming/wiki/Processes-and-Users)
 
-Chapter 5: Memory Management
+[Chapter 5: Memory Management](https://github.com/razvand/posix-system-programming/wiki/Memory-Management)
 
-Chapter 6: Threads
+[Chapter 6: Threads](https://github.com/razvand/posix-system-programming/wiki/Threads)
 
-Chapter 7: Inter-Process Communication
+[Chapter 7: Interprocess Communication](https://github.com/razvand/posix-system-programming/wiki/Interprocess-Communication)
