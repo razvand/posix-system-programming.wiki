@@ -20,15 +20,34 @@ process investigation
 shell processes, subshells, foreground, background
 redirection
 
-demos:
-* monitoring process resources
-* using nice to alter process scheduling
-* investigating redirection
-* internal vs external commands in shell
-* redirection, pipes
-* environment variables and process starting
-* creation of a subshell for shell pipes and (a | b) > f
+Process runs and uses CPU, memory, I/O. Show CPU time/percentage, virtual memory and resident memory for process.
+
+Run processes with nice priority altered, see time duration. Difference between user time, system time, wall time.
+
+Show redirection using `dup()` and `dup2()`.
+
+Show the use of `fork()` to create new process. Show use of `fork()` + `exec()`.
+
+Show inheritance of child processes().
+
+Inspect shell using `strace` when using internal commands vs external commands. Inspect running in background.
+
+Show example with `pipe()`. Inspect with `lsof`.
+
+Inspect process with environemnt variable set.
+
+Show what happens when we use echo "a" | read v, vs read v <<<"a".
+
+Redirecting output of two chained commands. (a ; b) > f
 
 ## Tasks
 
-TODO
+Inspect `tee`. Use `tee -a`.
+
+What does the `daemon()` call do?
+
+Start process as `root` and create child process as another user using `setuid()`.
+
+Programatically get resource usage for process through `getrusage()`.
+
+Start process using `spawn...`. Start process using `popen()`.

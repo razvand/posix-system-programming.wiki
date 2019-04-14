@@ -20,13 +20,29 @@ memory accesses, out of bounds accesses, buffer overflows
 memory mapping, file mapping
 
 demos:
-* show process virtual address space
-* allocate memory with malloc: show internals: strace, memory mapping update
-* show buffer overflow not causing a segmentation fault
-* map file and read/write to it
-* using mprotect() to make memory executable
-* using mlock() to lock pages (prevent swapping)
+
+Each process has a virtual address space with memory areas. Some created at load time, others modified at runtime. Show new size of data and bss sections by altering program.
+
+Show virtual address space difference between statically linked and dynamically linked process.
+
+Determine memory area used when using `malloc()`. See altering of memory area. Show `malloc()` internals, call to `sbrk()`.
+
+Call to `mmap()` by `malloc()`.
+
+Use of `mmap()` directly.
+
+Use of `mmap()` for file mapping. Implement `cp` using file mapping.
+
+Use `mprotect()` to make area with shellcode executable and run shellcode.
+
+Use `mlock()` to lock page to main memory. Show new resident set size.
+
+Show buffer overflow not causing seg fault.
 
 ## Tasks
 
-TODO
+When does `malloc()` end execution? Allocate using malloc() on 32 bit system. Allocate using mmap(). Look at process virtual address space using `ps` and `pmap`.
+
+Self modifying code: replace function with another function.
+
+Duration of `malloc()` vs `calloc()`.

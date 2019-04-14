@@ -17,14 +17,29 @@ libraries, static vs shared libraries, static vs dynamic linking debugging, segm
 profiling, instrumentation vs sampling cross compiling
 
 demos:
-* all phases in building process
-* all phases in Makefile
-* static linking vs dinamic linking, using pmap
-* investigating dynamic executables
-* using GDB to detect crash instruction
-* using perf and gprof to profile: row major, column major
-* compile and run on ARM
+
+The developer writes source code that eventually gets translated into executable code part of a software package delivered to the end user.
+
+Source code is compiled into assembly code, the assembler assembles it into machine code as part of an object file, multiple object files and library files are linked into an executable. Executables are loaded as processes. Example of doing it all at once or doing it phase per phase.
+
+Add example in a Makefile.
+
+Make is a build automation tool. There are other: cmake, Ant, Maven. May be used for other use cases, not necessarily building.
+
+Implicit variables. Use linking (`LDLIBS`) for `libcrypto`.
+
+Do static linking and dynamic linking in Makefile. Use `ldd` to list dynamic dependencies on executable.
+
+A program using `strcpy()` does segmentation fault. Use GDB to detect cause of error by using `backtrace`. Use `valgrind` to detect issues.
+
+Profile program by instrumenting (`gprof`, `kcachegrind`) or by sampling. Show duration for row-major / column-major source code.
+
+We can do cross compilation: install required linaro toolchain and `qemu` package. Compile static vs dynamic, run.
 
 ## Tasks
 
-TODO
+Create Makefile for written programs.
+
+Compile program with mutexes and spinlocks depending on pre-processor information.
+
+Use static checkers to detect different types of index out of bounds

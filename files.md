@@ -17,13 +17,28 @@ opening files, file descriptors, file descriptor table, file pointer
 file descriptors as universal interface: sockets, pipes
 file API: system I/O vs buffered I/O
 
-demos:
-* file metadata using stat, sample program using stat
-* investigating the file descriptor table
-* investigating file pointer change
-* buffered I/O vs system I/O
-* traversing a directory
+Files are stored as inodes: metadata with pointers to actual data. Use `stat` command to list file information. Then use `stat()/lstat()` library call.
+
+Implement `cp` using ANSI C API.
+
+Using `lsof` to monitor open files and file cursor update.
+
+ANSI C API is buffered, POSIX API is unbuffered: show `printf()` vs `write`.
+
+Implement `ls` like functionality.
+
+Redirect standard input, output, see file descriptor table.
+
+Show file descriptor table update for sockets and for pipes.
 
 ## Tasks
 
-TODO
+Implement recursive `ls`.
+
+Implement `cp` using POSIX C API.
+
+Implement no buffering for stdout.
+
+Redirect standard output using `close()` and `open()`. Why is `dup()` required.
+
+Check if a file exists or is accessible using `access()`.

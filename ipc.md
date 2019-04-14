@@ -16,14 +16,29 @@ pipes, FIFOs, sockets
 synchronization, file locking
 
 demos:
-* remind demo on pipes, limitation of pipe
-* investigating UNIX sockets for system processes
-* demo on using UNIX sockets
-* demo on using network sockets
-* using file locking to synchronize processes
-* using shared memory
-* OpenMP demo
+
+Rework demo of pipes, related processes
+
+Show use of FIFO for non-related processes
+
+Use lsof to show UNIX sockets for system processes
+
+Do client-server demo on UNIX sockets
+
+Do client-server demo on Berkeley sockets
+
+Send byte-by-byte and receive all bytes on Berkeley sockets
+
+Use shared memory to communicate between processes
+
+Use semaphores to sync processes
+
+Do OpenMP demo
 
 ## Tasks
 
-TODO
+Create a process-per-connection, create a thread-per-connection
+
+Create a pool of threads and make them treat each connection
+
+Use file locking to sync shared memory access for processes

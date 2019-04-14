@@ -18,15 +18,31 @@ POSIX threads API, inspecting threads
 race conditions, thread safety, reentrancy, synchronization
 
 demos:
-* show update of address space when creating new thread
-* variable update difference between threads and processes
-* run processes and run threads on multi-core, see duration
-* show modification of stack value in thread
-* show use of `__thread`
-* show user space vs kernel space implementation
-* show problem with thread unsafe functions
-* run ffmpeg with libx264
+
+Trace thread creation vs process creation
+
+Create multiple threads, show they fill all CPUs.
+
+Show that creating a thread alters the process address space.
+
+Create process vs creating threads: time taken for activation
+
+Process vs threads: modify variables
+
+Show modification of variable on stack
+
+Show use of TLS and then of `__thread`.
+
+Show issue with `ctime` vs `ctime_r`.
+
+Show problem when synchronization does not happen.
+
+Run ffmpeg with libx264 and with libvorbis, show core usage.
 
 ## Tasks
 
-* find limitation of number of threads
+find limitation of number of threads
+
+Alter stack size to create more threads
+
+See difference between using mutexes and spinlocks and atomic variables
