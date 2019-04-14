@@ -26,6 +26,26 @@ We use reverse search to look for previous commands: press `Ctrl-r` then insert 
 
 Use `Alt+.` for the last argument of the last command.
 
+```
+razvan@einherjar:~/code.git$ scp -r sock/ ~/projects/training/posix-system-programming/posix-system-programming.git/public/02-development-environment/sock/
+cp: cannot create directory '/home/razvan/projects/training/posix-system-programming/posix-system-programming.git/public/02-development-environment/sock/': No such file or directory
+razvan@einherjar:~/code.git$ mkdir ~/projects/training/posix-system-programming/posix-system-programming.git/public/02-development-environment/
+
+...
+
+razvan@einherjar:~/code.git$ cp -r crypt/ ~/projects/training/posix-system-programming/posix-system-programming.git/public/02-development-environment/
+
+
+razvan@einherjar:~/.../public/02-development-environment/server$ mkdir ../../../../02-development-environment/server
+razvan@einherjar:~/.../public/02-development-environment/server$ mv Makefile ../../../../02-development-environment/server
+
+
+razvan@einherjar:~/.../public/02-development-environment/list-excl$ mv Makefile ../../../../02-development-environment/list-excl/
+mv: cannot move 'Makefile' to '../../../../02-development-environment/list-excl/': Not a directory
+razvan@einherjar:~/.../public/02-development-environment/list-excl$ mkdir ../../../../02-development-environment/list-excl/
+razvan@einherjar:~/.../public/02-development-environment/list-excl$ mv Makefile ../../../../02-development-environment/list-excl/
+```
+
 `Readline` is a library for command line editing and moving in the command: TODO link
 
 Terminal multiplexers are used to easily create multiple shell sessions, sharing screens and for keep alive remote shell sessions. `tmux`, `screen` and `byobo` are primary examples. We show use of terminal multiplexers for local sessions and remote sessions. `tmux` is configured in `~/.tmux.conf`.
@@ -48,7 +68,7 @@ Commands for inspecting hardware and hardware use: `lshw`, `lscpu`, `lspci`, `ls
 
 ## Tasks
 
-* connect to remote Docker instance and use tmux, name session, share session, use read-only: `ssh -l training 141.85.224.70 -p 2222`
+* connect to remote Docker instance and use tmux, name session, share session, use read-only: `ssh -l training 141.85.224.70 -p 2222` (`training#123`)
 * convert a program from using ANSI calls to using POSIX API: `01-linux-architecture/ansi-to-posix`.
 * convert a program from using POSIX API to directly use system calls (`syscall()`): `01-linux-architecture/posix-to-syscall`
 * what does the `system()` invoke? what does the `sleep()` call invoke?: `01-linux-architecture/syscall-trace`
