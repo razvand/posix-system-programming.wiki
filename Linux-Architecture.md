@@ -40,7 +40,7 @@ We trace a running shell and see what happens when it runs a command.
 
 Tracing is used for inspection and for debugging: what happens when a process crashes or blocks.
 
-The core of the operating system is the kernel. The Linux kernel exposes a configuration and inspection interface in the procfs filesystem API in Linux, used by process, I/O and memory inspection commands: `ps`, `free`, `top`, `lsof`. The kernel is configured in `/proc/sys` or by using the `sysctl` command.
+The core of the operating system is the kernel. The Linux kernel exposes a configuration and inspection interface in the procfs filesystem in Linux, used by process, I/O and memory inspection commands: `ps`, `free`, `top`, `lsof`. The kernel is configured in `/proc/sys` or by using the `sysctl` command.
 
 There are commands for inspecting the operating system: `uname`, `cat /etc/issue`, `lsb_release -a`, `getconf -a`.
 
@@ -50,7 +50,7 @@ Commands for inspecting hardware and hardware use: `lshw`, `lscpu`, `lspci`, `ls
 
 * connect to remote Docker instance and use tmux, name session, share session, use read-only
 * convert a program from using ANSI calls to using POSIX API
-* convert a program from using POSIX API to directly use system calls (syscall())
+* convert a program from using POSIX API to directly use system calls (`syscall()`)
 * what does the `system()` invoke? what does the `sleep()` call invoke?
 * what library call does `printf()` make? (`puts()`)
 * tracing a dynamic and static executable with `strace` and `ltrace`

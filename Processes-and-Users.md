@@ -4,7 +4,7 @@ The goal of the computing system is to run actions as instructed by the user. In
 
 In this chapter we delve into key concepts related to processes and process scheduling. We present the POSIX API for working with processes. We look into shell internals: running commands, redirections, pipes, subshells.
 
-You will get accustomed to the POSIX process API: creating, waiting and terminating processes. As a critical component of the operating system, you will be understand the importance of monitoring and fine-tuning process resource use (CPU, memory, I/O). The shell is arguably the most used process in the operating system; you will get a better graps of the shell inner workings.
+You will get accustomed to the POSIX process API: creating, waiting and terminating processes. As a critical component of the operating system, you will be understand the importance of monitoring and fine-tuning process resource use (CPU, memory, I/O). The shell is arguably the most used process in the operating system; you will get a better grasp of the shell inner workings.
 
 ## Contents
 
@@ -31,7 +31,7 @@ Inspect shell using `strace` when using internal commands vs external commands. 
 
 Show example with `pipe()`. Inspect with `lsof`.
 
-Inspect process with environemnt variable set.
+Inspect process with environment variable set.
 
 Show what happens when we use echo "a" | read v, vs read v <<<"a".
 
@@ -45,6 +45,6 @@ What does the `daemon()` call do?
 
 Start process as `root` and create child process as another user using `setuid()`.
 
-Programatically get resource usage for process through `getrusage()`.
+Programmatically get resource usage for process through `getrusage()`.
 
 Start process using `spawn...`. Start process using `popen()`.

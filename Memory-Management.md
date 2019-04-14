@@ -4,11 +4,11 @@ Code and instructions are stored in the main memory where they are read from, wr
 
 In this chapter we show the high-level and low-level interface for allocating and deallocating memory. We talk about memory areas in the virtual process address space and how allocation occurs in each of them. We discuss valid and invalid memory accesses and best practices in developing memory safe programs.
 
-You will get improved understanding of the common memory operations in a program: allocating, deallocating and accessing. As memory is commonly used as the process virtual address space, you will know the role and specifics of each memory area in the process virtual address space: text, data, bss, stack, heap, libraries. You will get a better graps of memory access issues and methods of mitigating them.
+You will get improved understanding of the common memory operations in a program: allocating, deallocating and accessing. As memory is commonly used as the process virtual address space, you will know the role and specifics of each memory area in the process virtual address space: `text`, `data`, `bss`, stack, heap, libraries. You will get a better grasp of memory access issues and methods of mitigating them.
 
 ## Contents
 
-instructions and data need to be stored
+instructions (code) and data need to be stored
 physical memory split in pages
 virtual memory, virtual address space for each process
 memory zones: executable, dynamic, access permissions
@@ -18,7 +18,7 @@ memory mapping, file mapping
 
 demos:
 
-Each process has a virtual address space with memory areas. Some created at load time, others modified at runtime. Show new size of data and bss sections by altering program.
+Each process has a virtual address space with memory areas. Some created at load time, others modified at runtime. Show new size of `data` and `bss` sections by altering program.
 
 Show virtual address space difference between statically linked and dynamically linked process.
 
@@ -34,11 +34,11 @@ Use `mprotect()` to make area with shellcode executable and run shellcode.
 
 Use `mlock()` to lock page to main memory. Show new resident set size.
 
-Show buffer overflow not causing seg fault.
+Show buffer overflow not causing *segmentation fault*.
 
 ## Tasks
 
-When does `malloc()` end execution? Allocate using malloc() on 32 bit system. Allocate using mmap(). Look at process virtual address space using `ps` and `pmap`.
+When does `malloc()` end execution? Allocate using `malloc()` on 32 bit system. Allocate using `mmap()`. Look at process virtual address space using `ps` and `pmap`.
 
 Self modifying code: replace function with another function.
 
