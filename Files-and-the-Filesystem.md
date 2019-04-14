@@ -14,19 +14,21 @@ opening files, file descriptors, file descriptor table, file pointer
 file descriptors as universal interface: sockets, pipes
 file API: system I/O vs buffered I/O
 
-Files are stored as inodes (index nodes): metadata with pointers to actual data. Use `stat` command to list file information. Then use `stat()/lstat()` library call.
+Files are stored as inodes (index nodes): metadata with pointers to actual data. Use `stat` command to list file information. Then use `stat()/lstat()` library call. `03-files/stat`.
 
-Implement `cp` using ANSI C API.
+Implement `cp` using ANSI C API. `03-files/copy`
 
-Using `lsof` to monitor open files and file cursor update.
+Using `lsof` to monitor open files and file cursor update. `03-files/c-file-ops`
 
-ANSI C API is buffered, POSIX API is unbuffered: show `printf()` vs `write`.
+ANSI C API is buffered, POSIX API is unbuffered: show `printf()` vs `write`. `03-files/buffered-system-io`
 
-Implement `ls` like functionality.
+Implement `ls` like functionality. `03-files/dirent`
 
-Redirect standard input, output, see file descriptor table.
+Redirect standard input, output, see file descriptor table. Use `touch in; sleep > out 2>& err < in`
 
-Show file descriptor table update for sockets and for pipes.
+Show file descriptor table update for sockets and for pipes. `03-files/universal-io`
+
+Find out file descriptor table size. `03-files/fdtsize`
 
 ## Tasks
 
@@ -34,8 +36,12 @@ Implement recursive `ls`.
 
 Implement `cp` using POSIX C API.
 
-Implement no buffering for stdout.
+Implement no buffering for stdout. Use `setvbuf`.
 
-Redirect standard output using `close()` and `open()`. Why is `dup()` required.
+Redirect standard output using `close()` and `open()`. Redirect output using `dup()`. Why is `dup2()` required.
 
 Check if a file exists or is accessible using `access()`.
+
+Use `getdtablesize()` to get file descriptor table size.
+
+Use `fstat` on file descriptors. Work on `03-files/universal-io`
