@@ -18,26 +18,33 @@ demos:
 
 The developer writes source code that eventually gets translated into executable code part of a software package delivered to the end user.
 
-Source code is compiled into assembly code, the assembler assembles it into machine code as part of an object file, multiple object files and library files are linked into an executable. Executables are loaded as processes. Example of doing it all at once or doing it phase per phase.
+Source code is compiled into assembly code, the assembler assembles it into machine code as part of an object file, multiple object files and library files are linked into an executable. Executables are loaded as processes. Example of doing it all at once or doing it phase per phase. `02-development-environment/hello`
 
-Add example in a Makefile.
+Add example in a Makefile. `02-development-environment/hello`
 
 Make is a build automation tool. There are other: CMake, Ant, Maven. May be used for other use cases, not necessarily building.
 
-Implicit variables. Use linking (`LDLIBS`) for `libcrypto`.
+Implicit variables. Use linking (`LDLIBS`) for `libcrypt`. `02-development-environment/crypt`
 
-Do static linking and dynamic linking in Makefile. Use `ldd` to list dynamic dependencies on executable.
+Create `Makefile` for multiple source code files. `02-development-environment/sock`
 
-A program using `strcpy()` does segmentation fault. Use GDB to detect cause of error by using `backtrace`. Use `valgrind` to detect issues.
+Do static linking and dynamic linking in Makefile. Use `ldd` to list dynamic dependencies on executable. `02-development-environment/hello`
 
-Profile program by instrumenting (`gprof`, `kcachegrind`) or by sampling. Show duration for row-major / column-major source code.
+A program using `strcpy()` does segmentation fault. Use GDB to detect cause of error by using `backtrace`. Use `valgrind` to detect issues. `02-development-environment/elven-godmother`.
+
+Profile program by instrumenting (`gprof`, `kcachegrind`) or by sampling. Show duration for row-major / column-major source code. `02-development-environment/row-column-major`
 
 We can do cross compilation: install required Linaro toolchain and `qemu` package. Compile static vs dynamic, run.
 
+```
+wget http://releases.linaro.org/components/toolchain/binaries/7.4-2019.02/armv8l-linux-gnueabihf/gcc-linaro-7.4.1-2019.02-x86_64_armv8l-linux-gnueabihf.tar.xz
+sudo apt install qemu
+```
+
 ## Tasks
 
-Create Makefile for written programs.
+Create Makefile for written programs. `02-development-environment/server`
 
-Compile program with mutexes and spinlocks depending on pre-processor information.
+Compile program with mutexes and spinlocks depending on pre-processor information. `02-development-environment/list-excl`.
 
-Use static checkers to detect different types of index out of bounds
+Use static checkers to detect different types of index out of bounds `02-development-environment/elven-godmother`.
