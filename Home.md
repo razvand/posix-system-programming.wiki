@@ -6,6 +6,8 @@ This training deals with the POSIX programming interface common on most flavours
 
 UNIX, POSIX, Linux are trademarks of their respective owners.
 
+The contents of this wiki are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Resources
 
 Contents are on the wiki and source code (demos, skeleton code for tasks) are in the repository.
