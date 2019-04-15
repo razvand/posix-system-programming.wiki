@@ -10,7 +10,11 @@ The contents of this wiki are licensed under [CC BY-SA 4.0](https://creativecomm
 
 ## Resources
 
-Contents are on the wiki and source code (demos, skeleton code for tasks) are in the repository.
+Contents are on the wiki and source code (demos, skeleton code for tasks) are in the repository. You can clone the repository by issuing
+
+```
+git clone https://github.com/razvand/posix-system-programming.git
+```
 
 We strongly recommend [The Linux Programming Interface](http://man7.org/tlpi/) as a companion to this training. It's an awesome in-depth presentation of the Linux system API, which includes POSIX.
 
