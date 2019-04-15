@@ -18,7 +18,7 @@ system call tracing
 kernel configuration: command line, sysctl, virtual filesystems
 
 
-The `SHELL` environment variable points to the current shell. The process ID is `$$`. The current terminal is shown by the `tty` command. Opening a new shell tab creates a new terminal and a new shell running in that.
+The `SHELL` environment variable points to the current shell. The process ID is stored in the `$` special variable acessed by the ``$$`` construct. The current terminal is shown by the `tty` command. Opening a new shell tab creates a new terminal and a new shell running in that.
 
 `Tab` is used for command completion. `Tab-Tab` is used for multiple options.
 
@@ -46,7 +46,7 @@ razvan@einherjar:~/.../public/02-development-environment/list-excl$ mkdir ../../
 razvan@einherjar:~/.../public/02-development-environment/list-excl$ mv Makefile ../../../../02-development-environment/list-excl/
 ```
 
-`Readline` is a library for command line editing and moving in the command: TODO link
+[Readline](https://tiswww.case.edu/php/chet/readline/rltop.html) is a library for command line editing and moving in the command.
 
 Terminal multiplexers are used to easily create multiple shell sessions, sharing screens and for keep alive remote shell sessions. `tmux`, `screen` and `byobo` are primary examples. We show use of terminal multiplexers for local sessions and remote sessions. `tmux` is configured in `~/.tmux.conf`.
 
