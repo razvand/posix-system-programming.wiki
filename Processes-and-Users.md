@@ -17,19 +17,19 @@ process investigation
 shell processes, subshells, foreground, background
 redirection
 
-Process runs and uses CPU, memory, I/O. Show CPU time/percentage, virtual memory and resident memory for process.
+Process runs and uses CPU, memory, I/O. Show CPU time/percentage, virtual memory and resident memory for process. Use shell as test case.
 
-Run processes with nice priority altered, see time duration. Difference between user time, system time, wall time.
+Run processes with nice priority altered, see time duration. Difference between user time, system time, wall time. `04-processes/nice`
 
-Show redirection using `dup()` and `dup2()`.
+Show redirection using `dup()` and `dup2()`. `04-processes/redirect`.
 
-Show the use of `fork()` to create new process. Show use of `fork()` + `exec()`.
+Show the use of `fork()` to create new process. Show use of `fork()` + `exec()`. `04-processes/fork-exec`
 
-Show inheritance of child processes().
+Show adoption of orphan child processes. `04-processes/orphan`.
 
-Inspect shell using `strace` when using internal commands vs external commands. Inspect running in background.
+Inspect shell using `strace` when using internal commands vs external commands. Inspect running in background. Use shell and `strace -p <shell_pid>`.
 
-Show example with `pipe()`. Inspect with `lsof`.
+Show example with `pipe()`. Inspect with `lsof`. `04-processes/pipe`.
 
 Inspect process with environment variable set.
 
@@ -48,3 +48,5 @@ Start process as `root` and create child process as another user using `setuid()
 Programmatically get resource usage for process through `getrusage()`.
 
 Start process using `spawn...`. Start process using `popen()`.
+
+Update `04-processes/pipe` to use exec to do `cat /etc/passwd | grep 10`.
