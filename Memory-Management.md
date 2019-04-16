@@ -18,11 +18,11 @@ memory mapping, file mapping
 
 demos:
 
-Each process has a virtual address space with memory areas. Some created at load time, others modified at runtime. Show new size of `data` and `bss` sections by altering program.
+Each process has a virtual address space with memory areas. Some created at load time, others modified at runtime. Show new size of `data` and `bss` sections by altering program. `05-memory/data-size`.
 
-Show virtual address space difference between statically linked and dynamically linked process.
+Show virtual address space difference between statically linked and dynamically linked process. Use `../02-development-environment/hello` as test case.
 
-Determine memory area used when using `malloc()`. See altering of memory area. Show `malloc()` internals, call to `sbrk()`.
+Update memory area used when using `malloc()`. Show `malloc()` internals, call to `brk()`.
 
 Call to `mmap()` by `malloc()`.
 
