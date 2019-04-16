@@ -34,9 +34,9 @@ Find out file descriptor table size. `03-files/fdtsize`
 
 Implement recursive `ls`.
 
-Implement `cp` using POSIX C API.
+Implement `cp` using POSIX C API. Make a copy of the `03-files/copy/` folder and implement there.
 
-Implement no buffering for stdout. Use `setvbuf`.
+Implement no buffering for stdout. Use `setvbuf`. Make a copy of the `03-files/buffered-system-io/` folder and implement there.
 
 Redirect standard output using `close()` and `open()`. Redirect output using `dup()`. Why is `dup2()` required.
 
