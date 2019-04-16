@@ -44,4 +44,4 @@ Find out file descriptor table size. `03-files/fdtsize`
 
 6. Use `getdtablesize()` to get file descriptor table size. Make a copy of the `03-files/fdtsize/` folder and implement there.
 
-7. Use `fstat` on file descriptors. Work on `03-files/universal-io`
+7. Use `fstat` on file descriptors. Work on `03-files/universal-io`. Print the device id and the file type/mode for each file; see fields in the `stat` structure.
