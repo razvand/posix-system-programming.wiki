@@ -31,7 +31,12 @@ Inspect shell using `strace` when using internal commands vs external commands. 
 
 Show example with `pipe()`. Inspect with `lsof`. `04-processes/pipe`.
 
-Inspect process with environment variable set.
+Inspect process with an environment variable set. `04-processes/environ`. Run using:
+
+```
+$ ./environ-with-fork
+$ AUTHOR=thanos ./environ-with-fork
+```
 
 Show what happens when we use echo "a" | read v, vs read v <<<"a".
 
@@ -43,10 +48,12 @@ Inspect `tee`. Use `tee -a`.
 
 What does the `daemon()` call do?
 
-Start process as `root` and create child process as another user using `setuid()`.
+Start process as `root` and create child process as another user using `setuid()`. Run `setuid()` after forking. Exec a new process and use `getuid()`.
 
 Programmatically get resource usage for process through `getrusage()`.
 
-Start process using `spawn...`. Start process using `popen()`.
+Start process using [`posix_spawn`](http://man7.org/linux/man-pages/man3/posix_spawn.3.html).
+
+Implement a program that reads data from standard input and sent it back to standard output using ANSI C calls. Use [`popen`](http://man7.org/linux/man-pages/man3/popen.3.html) to create a process from previous program, send data to it and read data from it.
 
 Update `04-processes/pipe` to use exec to do `cat /etc/passwd | grep 10`.
