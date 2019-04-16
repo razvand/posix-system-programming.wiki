@@ -44,9 +44,9 @@ Redirecting output of two chained commands. (a ; b) > f
 
 ## Tasks
 
-Inspect `tee`. Use `tee -a`.
+Inspect `tee` using `strace`. Inspect `tee -a`.
 
-What does the `daemon()` call do?
+What does the `daemon()` call do? Create a program that calls `daemon()` then call `sleep(100)` then inspect it.
 
 Start process as `root` and create child process as another user using `setuid()`. Run `setuid()` after forking. Exec a new process and use `getuid()`.
 
