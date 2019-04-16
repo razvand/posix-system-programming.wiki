@@ -32,16 +32,16 @@ Find out file descriptor table size. `03-files/fdtsize`
 
 ## Tasks
 
-Implement recursive `ls`.
+1. Implement recursive `ls`.
 
-Implement `cp` using POSIX C API. Make a copy of the `03-files/copy/` folder and implement there.
+2. Implement `cp` using POSIX C API. Make a copy of the `03-files/copy/` folder and implement there.
 
-Implement no buffering for stdout. Use `setvbuf`. Make a copy of the `03-files/buffered-system-io/` folder and implement there.
+3. Implement no buffering for stdout. Use `setvbuf`. Make a copy of the `03-files/buffered-system-io/` folder and implement there.
 
-Redirect standard output using `close()` and `open()`. Redirect output using `dup()`. Why is `dup2()` required.
+4. Redirect standard output using `close()` and `open()`. Redirect output using `dup()`. Why is `dup2()` required.
 
-Check if a file exists or is accessible using `access()`.
+5. Check if a file exists or is accessible using `access()`.
 
-Use `getdtablesize()` to get file descriptor table size. Make a copy of the `03-files/fdtsize/` folder and implement there.
+6. Use `getdtablesize()` to get file descriptor table size. Make a copy of the `03-files/fdtsize/` folder and implement there.
 
-Use `fstat` on file descriptors. Work on `03-files/universal-io`
+7. Use `fstat` on file descriptors. Work on `03-files/universal-io`
