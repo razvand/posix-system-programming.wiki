@@ -42,6 +42,6 @@ Redirect standard output using `close()` and `open()`. Redirect output using `du
 
 Check if a file exists or is accessible using `access()`.
 
-Use `getdtablesize()` to get file descriptor table size.
+Use `getdtablesize()` to get file descriptor table size. Make a copy of the `03-files/fdtsize/` folder and implement there.
 
 Use `fstat` on file descriptors. Work on `03-files/universal-io`
