@@ -18,19 +18,19 @@ memory mapping, file mapping
 
 demos:
 
-Each process has a virtual address space with memory areas. Some created at load time, others modified at runtime. Show new size of `data` and `bss` sections by altering program. `05-memory/data-size`.
+Each process has a virtual address space with memory areas. Some created at load time, others modified at runtime. `05-memory/exec-vars`.
+
+Show new size of `data` and `bss` sections by altering program. `05-memory/data-size`.
 
 Show virtual address space difference between statically linked and dynamically linked process. Use `../02-development-environment/hello` as test case.
 
-Update memory area used when using `malloc()`. Show `malloc()` internals, call to `brk()`.
+Update stack and heap memory area. Show updates to process virtual address space. `05-memory/dynamic-memory-size`
 
-Call to `mmap()` by `malloc()`.
+Update memory area used when using `malloc()`. Show `malloc()` internals, call to `brk()` or call to `mmap()`. `05-memory/allocation`
 
-Use of `mmap()` directly.
+Use of `mmap()` for file mapping. Implement `cp` using file mapping. `05-memory/copy`
 
-Use of `mmap()` for file mapping. Implement `cp` using file mapping.
-
-Use `mprotect()` to make area with shellcode executable and run shellcode.
+Use `mprotect()` to make area with shellcode executable and run shellcode. `05-memory/mprotect`
 
 Use `mlock()` to lock page to main memory. Show new resident set size.
 
