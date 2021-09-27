@@ -244,6 +244,13 @@ Explain the similarities and difference between the 32-bit and the 64-bit execut
 
 #### Static and Dynamic
 
+For this task you require the `nasm` package.
+Install it using:
+
+```
+sudo apt install nasm
+```
+
 Enter the `01-linux-architecture/syscall-libc-call-asm/` folder.
 Build the `syscall-libc-call` and `syscall-libc-call-static` executables by running:
 
