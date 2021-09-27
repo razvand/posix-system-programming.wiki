@@ -150,6 +150,17 @@ We can trace applications for calls in the software stack.
 `ltrace` is used to detect library calls.
 `strace` is used to detect system calls.
 
+### Static and Dynamic Linking
+
+Executables may be static or dynamic.
+Static (or statically-linked) executables are build by having all the required bits part of their code.
+Dynamic (or dynamically-linked) executales rely on the dynamic linker/loader to load dynamic libraries (also called shared libraries) it uses.
+For dynamic executables dynamic libraries are referenced in the executable, but not part of it.
+
+`file` gives information on executables.
+`ldd` is used to list dynamic library dependencies for executables.
+`pmap` can be used to list memory sections of a run-time process (spawned from an executable).
+
 ## Demos
 
 CLI use, keyboard shortcuts
@@ -160,15 +171,19 @@ Inspecting applications: static analysis, dynamic analysis
 
 We trace a running shell and see what happens when it runs a command.
 
-We show multiple `fopen()` calls and what system calls they make by tracing them using `strace` and `ltrace`: `01-linux-architecture/fopen-perm/`.
+We show multiple `fopen()` calls and what system calls they make by tracing them using `strace` and `ltrace`.
+We use `01-linux-architecture/fopen-perm/`.
 
-We show the correspondence between POSIX API and system API and cases where they don't match: creating a process and a thread: `01-linux-architecture/posix-vs-syscall`.
+We show the correspondence between POSIX API and system API and cases where they don't match: creating a process and a thread.
+We use `01-linux-architecture/posix-vs-syscall`.
+Both `fork()` and `pthread_create()` POSIX calls use the `clone()` system call.
+But different arguments to the system call gives different outcomes.
 
 ## Tasks
 
 ### System Investigation
 
-We use different commands to discover information about the current system: OS version, hardware / CPU, uptime, logged in, users.
+Use different commands to discover information about the current system: OS version, hardware / CPU, uptime, logged in, users:
 
 ```
 lsb_release -a
@@ -183,15 +198,14 @@ who
 ps -ef
 ```
 
-What is the Windows equivalent for finding out the above information?
-
-**TODO**: Use the command below to look for commands showing system information:
+Use the command below to look for commands showing system information:
 
 ```
 apropos system | grep -i info
 ```
 
-What does the command `inxi` do? Run the command with `-v 1`, then with `-v 2`, then with `-v 3` arguments.
+What does the command `inxi` do?
+Run the command with `-v 1`, then with `-v 2`, then with `-v 3` arguments.
 
 What does the command `lslogins` do?
 
@@ -215,19 +229,145 @@ attach and detach to each of them.
 
 ### Application Investigation and Tracing
 
-Static vs dynamic libraries / executables
+#### Trace Calls
 
-What does the `system()` invoke?
-What does the `sleep()` call invoke?: `01-linux-architecture/syscall-trace`
+Enter the `01-linux-architecture/libc-syscall/` folder.
+Build the `caller-32` and `caller` executables by running:
 
-Tracing a dynamic and static executable with `strace` and `ltrace`: use `01-linux-architecture/ansi-to-posix`: `gcc -static -o ansi-to-posix-static ansi-to-posix.c -I../../util`
+```
+make
+```
 
-Find out page size by using the `getconf` command, the `getconf()` call and the `getpagesize()` calls. What library/system calls are they making? `01-linux-architecture/page-size`
+Investigate the executable with `file` and `ldd`.
+Trace the library and system calls by running `ltrace` and `strace` on the executables.
+Explain the similarities and difference between the 32-bit and the 64-bit executables.
 
-What library call does `printf()` make? (`puts()`): `01-linux-architecture/printf-puts`
+#### Static and Dynamic
+
+Enter the `01-linux-architecture/syscall-libc-call-asm/` folder.
+Build the `syscall-libc-call` and `syscall-libc-call-static` executables by running:
+
+```
+make
+```
+
+Investigate the executable with `file`, `ldd` and `nm`.
+Trace the library and system calls by running `ltrace` and `strace` on the executables.
+Explain the similarities and difference between the dynamic and static executables.
+
+Add a `sleep(100)` call at the end of each C program.
+Rebuild using `make`.
+Run each program on a terminal and, on another terminal, run
+
+```
+pmap $(pgrep -f syscall-libc-call)
+```
+
+See the differences between the address spaces of the two processes.
+
+#### Pure System Call Executable
+
+Enter the `01-linux-architecture/syscall-nolibc-asm/` folder.
+Build the `syscall-nolibc` executable by running:
+
+```
+make
+```
+
+This is the simplest executable, with no reliance on the standard C library (libc).
+
+Investigate the executable with `file`, `nm`, `ldd`, `ltrace`, `strace`.
+Explain the outputs.
+
+#### Library Calls to System Calls Mapping
+
+Enter the `01-linux-architecture/printf-puts/` folder.
+Build the `printf-puts` executable by running:
+
+```
+make
+```
+
+Investigate the executable with `ltrace` and `strace`.
+What are the library calls made by `printf()` and `puts()`?
+What are the system calls made by `printf()` and `puts()`?
+What is the difference between `printf()` and `puts()`?
 
 ### Using System APIs
 
-Convert a program from using ANSI calls to using POSIX API: `01-linux-architecture/ansi-to-posix`.
+#### Making Calls and Tracing
 
-Convert a program from using POSIX API to directly use system calls (`syscall()`): `01-linux-architecture/posix-to-syscall`
+Enter the `01-linux-architecture/syscall-trace/` folder.
+See the `syscall-trace.c` file.
+Make viable calls of the functions `sleep()`, `system()`, `strdup()` and `strcpy()`.
+You can check the manual page for each function or use the Internet / Google.
+
+After that, build the `syscall-trace` executable by running:
+
+```
+make
+```
+
+Use `ltrace` and `strace` to detect the library and syscall calls made by each function call.
+
+#### Page Size
+
+Enter the `01-linux-architecture/page-size/` folder.
+See the `page-size.c` file.
+Make the appropriate calls for `getconf()` and `getpagesize()` to find out the system page size.
+You can check the manual page for `getconf` / `getpagesize` or use the Internet / Google.
+
+After that, build the `page-size` executable by running:
+
+```
+make
+```
+
+Use `ltrace` and `strace` to detect the library and syscall calls made.
+
+#### ANSI to POSIX Translation
+
+Enter the `01-linux-architecture/ansi-to-posix/` folder.
+See the `ansi-to-posix.c` file.
+Build the `ansi-to-posix.c` executable by running:
+
+```
+make
+```
+
+Use `ltrace` and `strace` to see the library and system calls made.
+
+Comment out the current contents of the main function and replace them with their POSIX equivalent.
+That is, replace `fopen()` with `open()`, `fwrite()` with `write()` and so on.
+
+#### POSIX to Syscall Translation
+
+Enter the `01-linux-architecture/posix-to-syscall/` folder.
+See the `posix-to-syscall.c` file.
+Build the `posix-to-syscall.c` executable by running:
+
+```
+make
+```
+
+Use `ltrace` and `strace` to see the library and system calls made.
+
+This sequence in the source code file:
+
+```C
+puts("POSIX");
+write(STDOUT_FILENO, "POSIX\n", 6);
+syscall(SYS_write, STDOUT_FILENO, "POSIX\n", 6);
+```
+
+shows the equivalent of doing an ANSI library call, a POSIX call and a pure system call.
+
+Comment out the other sequence of POSIX calls:
+
+```C
+fd = open("a.txt", O_CREAT | O_WRONLY, 0644);
+write(fd, "hello\n", 6);
+close(fd);
+```
+
+and replace the POSIX calls with equivalent pure system calls.
