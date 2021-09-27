@@ -258,16 +258,28 @@ Build the `syscall-libc-call` and `syscall-libc-call-static` executables by runn
 make
 ```
 
-Investigate the executable with `file`, `ldd` and `nm`.
+Investigate the executables with `file`, `ldd` and `nm`.
 Trace the library and system calls by running `ltrace` and `strace` on the executables.
 Explain the similarities and difference between the dynamic and static executables.
 
-Add a `sleep(100)` call at the end of each C program.
-Rebuild using `make`.
+#### Process Address Space
+
+Enter the `01-linux-architecture/libc-syscall/` folder.
+Compile a statically-linked and a dynamically-linked executable:
+```
+gcc -static -o caller-static caller.c
+gcc -o caller caller.c
+```
+
+Investigate the executables with `file`, `ldd` and `nm`.
+Trace the library and system calls by running `ltrace` and `strace` on the executables.
+
+Add a `sleep(100)` call at the end of the C program.
+Rebuild the statically-linked and dynamically-linked executables.
 Run each program on a terminal and, on another terminal, run
 
 ```
-pmap $(pgrep -f syscall-libc-call)
+pmap $(pgrep -f caller)
 ```
 
 See the differences between the address spaces of the two processes.
