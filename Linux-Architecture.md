@@ -221,7 +221,7 @@ python -m SimpleHTTPServer
 Detach from the `tmux` session.
 Create a new `tmux` session named `sleep`.
 Create two panes, in one pane you start `sleep 100`;
-in another you list all processes.
+in another you list all processes using `ps -ef`.
 
 Detach from the `tmux` session named `sleep-<name>`, where `<name>` is your name.
 List all `tmux` sessions;
