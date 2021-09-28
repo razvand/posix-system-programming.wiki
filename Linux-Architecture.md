@@ -223,7 +223,7 @@ Create a new `tmux` session named `sleep`.
 Create two panes, in one pane you start `sleep 100`;
 in another you list all processes.
 
-Detach from the `tmux` session named `sleep`.
+Detach from the `tmux` session named `sleep-<name>`, where `<name>` is your name.
 List all `tmux` sessions;
 attach and detach to each of them.
 
