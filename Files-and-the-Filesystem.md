@@ -16,6 +16,8 @@ file API: system I/O vs buffered I/O
 
 Files are stored as inodes (index nodes): metadata with pointers to actual data. Use `stat` command to list file information. Then use `stat()/lstat()` library call. `03-files/stat`.
 
+## Demos
+
 Implement `cp` using ANSI C API. `03-files/copy`
 
 Using `lsof` to monitor open files and file cursor update. `03-files/c-file-ops`
@@ -32,7 +34,7 @@ Find out file descriptor table size. `03-files/fdtsize`
 
 ## Tasks
 
-1. Implement recursive `ls`.
+1. Implement recursive `ls`. Make a copy of the `03-files/dirent/` folder and implement there.
 
 2. Implement `cp` using POSIX C API. Make a copy of the `03-files/copy/` folder and implement there.
 
