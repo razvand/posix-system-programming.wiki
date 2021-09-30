@@ -102,6 +102,17 @@ Terminal multiplexers are used to easily create multiple shell sessions, sharing
 We show use of terminal multiplexers for local sessions and remote sessions.
 `tmux` is configured in `~/.tmux.conf`.
 
+Common `tmux` commands:
+
+* `tmux ls` (in shell, outside `tmux` session): list sessions
+* `tmux new-session -s <name>` (in shell, outside `tmux` session): create a new session
+* `tmux attach -t <name>` (in shell, outside `tmux` session): attack to session
+* `Ctrl+b c` (in `tmux` session): open a new pane in tmux session
+* `Ctrb+b <index>` (in `tmux` session): switch to pane with index
+* `Ctrl+b d` (in `tmux` session): dettach from session
+* `Ctrl+d` (in `tmux` session): close the pane (session is closed in case of last pane)
+* `<Esc>:q!` (in Vim session): close Vim session
+
 ### The Kernel and the Hardware
 
 The core of the operating system is the kernel.
