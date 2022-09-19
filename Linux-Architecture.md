@@ -111,6 +111,10 @@ Common `tmux` commands:
 * `Ctrb+b <index>` (in `tmux` session): switch to pane with index
 * `Ctrl+b d` (in `tmux` session): dettach from session
 * `Ctrl+d` (in `tmux` session): close the pane (session is closed in case of last pane)
+* `Ctrl+b [` (in `tmux session`): enter scroll mode;
+  use arrow keys or any other keys for scrolling
+* `Ctrl+c` (while in scroll mode): exit scroll mode
+* `Ctrl+v` / `Alt+v` (while in scroll mode): page up, page down
 * `<Esc>:q!` (in Vim session): close Vim session
 
 ### The Kernel and the Hardware
