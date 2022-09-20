@@ -110,6 +110,8 @@ Common `tmux` commands:
 * `Ctrl+b c` (in `tmux` session): open a new pane in tmux session
 * `Ctrb+b <index>` (in `tmux` session): switch to pane with index
 * `Ctrl+b d` (in `tmux` session): dettach from session
+* `Ctrl+b ,` (in `tmux` session): rename current pane / window
+* `Ctrl+b $` (in `tmux` session): rename session
 * `Ctrl+d` (in `tmux` session): close the pane (session is closed in case of last pane)
 * `Ctrl+b [` (in `tmux session`): enter scroll mode;
   use arrow keys or any other keys for scrolling
